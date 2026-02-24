@@ -47,12 +47,15 @@ app.get('/categoria', (req, res) => {
     res.json(categoriasUnicas);
 });
 
-// 3. Rota para buscar produtos de uma categoria específica
+
+// 3. Rota para buscar produtos der uma categoria específica
 app.get('/produtos/categoria/:nomeCategoria', (req, res) => {
     const { nomeCategoria } = req.params;
+    
     const produtosFiltrados = produtos.filter(
         p => p.categoria.toLowerCase() === nomeCategoria.toLowerCase()
     );
+
     res.json(produtosFiltrados);
 });
 
